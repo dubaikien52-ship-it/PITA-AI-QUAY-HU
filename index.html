@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b18"><meta name="description" content="PITA AI Live Analysis - công cụ thống kê kết quả quan sát được">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png">
+<title>PITA AI QUAY HŨ</title>
+<style>
+:root{--bg:#080b17;--panel:#11172a;--panel2:#171f38;--line:#293454;--txt:#eef2ff;--muted:#9ba8c7;--cyan:#4de7ff;--purple:#a78bfa;--green:#5ee6a8;--red:#ff7c98}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26336a 0,transparent 48%),var(--bg);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 16px 16px;text-align:center;border-bottom:1px solid var(--line)}.orb{width:64px;height:64px;margin:auto;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:900;color:#07101e;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 32px #7b7cff80}
+h1{font-size:23px;letter-spacing:1.5px;margin:12px 0 3px}header p{margin:0;color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:980px;margin:auto;padding:16px;display:grid;gap:14px}.card{background:linear-gradient(145deg,#141b31,#0e1426);border:1px solid var(--line);border-radius:17px;padding:16px;box-shadow:0 12px 32px #0003}.card h2{font-size:16px;margin:0 0 12px}.sub{color:var(--muted);font-size:12px;line-height:1.5}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;font-weight:650;cursor:pointer}.tab.active,button.primary{background:linear-gradient(100deg,#5c55d9,#167fa9);border-color:#7779ff}.tabpane{display:none}.tabpane.active{display:block}
+input,textarea,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#090f20;color:var(--txt);margin:6px 0 12px;font:inherit}label{font-size:13px;color:#cbd5f2}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0a1021;border:1px solid var(--line);padding:12px;border-radius:12px}.stat b{font-size:22px;display:block;color:var(--cyan)}.stat span{font-size:11px;color:var(--muted)}
+.notice{border-left:3px solid var(--cyan);padding:10px 12px;background:#101b30;color:#cbd8f6;border-radius:7px;font-size:12px;line-height:1.5}.warn{border-color:#e9b45b;background:#2a2115}.good{color:var(--green)}.bad{color:var(--red)}
+#preview{max-width:100%;max-height:300px;border-radius:12px;display:none;margin:10px auto}table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted)}.bar{height:8px;border-radius:9px;background:#252e4b;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--cyan))}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:10px 20px 28px}
+@media(max-width:560px){.row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:18px}}
+</style></head>
+<body>
+<header><div class="orb">P</div><h1>PITA AI QUAY HŨ</h1><p>LIVE ANALYSIS · THỐNG KÊ DỮ LIỆU QUAN SÁT</p></header>
+<main>
+<section class="card"><div class="tabs">
+<button class="tab active" data-tab="live">Phân tích trực tiếp</button><button class="tab" data-tab="link">Đường dẫn game</button><button class="tab" data-tab="history">Lịch sử & thống kê</button>
+</div></section>
+<section class="card tabpane active" id="live"><h2>01 / Phân tích ảnh màn hình</h2>
+<div class="notice">Tải ảnh chụp màn hình trò chơi lên để lưu và ghi nhận kết quả quan sát. Ứng dụng không đọc được kết quả ẩn và không dự đoán chắc chắn lượt quay tiếp theo.</div>
+<label>Chọn ảnh chụp màn hình</label><input id="imageFile" type="file" accept="image/*" capture="environment"><img id="preview" alt="Ảnh xem trước">
+<label>Nội dung/kết quả nhìn thấy trong ảnh (nhập để thống kê chính xác)</label><textarea id="observed" rows="3" placeholder="Ví dụ: 3 biểu tượng chuông, kết quả 10 điểm..."></textarea>
+<div class="row"><div><label>Tên trò chơi</label><input id="game" placeholder="Tên game"></div><div><label>Kết quả lượt này</label><input id="outcome" placeholder="Ví dụ: Chuông - 7"></div></div>
+<div class="actions"><button class="primary" id="saveResult">Lưu kết quả quan sát</button><button id="clearImage">Xóa ảnh xem trước</button></div>
+</section>
+<section class="card tabpane" id="link"><h2>02 / Phân tích qua đường dẫn</h2>
+<div class="notice warn">Đường dẫn chỉ được kiểm tra ở mức thông tin cơ bản. Nhiều game chặn truy cập tự động (CORS/đăng nhập); không thể lấy dữ liệu nội bộ hoặc biết trước kết quả. Không nhập mật khẩu hay mã OTP.</div>
+<label>Đường dẫn trang game</label><input id="gameUrl" type="url" placeholder="https://example.com">
+<div class="actions"><button class="primary" id="checkUrl">Kiểm tra đường dẫn</button><button id="copyUrl">Sao chép đường dẫn</button></div><p id="urlStatus" class="sub" aria-live="polite">Chưa kiểm tra.</p>
+</section>
+<section class="card tabpane" id="history"><h2>03 / Bảng thống kê</h2><div class="stats">
+<div class="stat"><b id="count">0</b><span>Lượt đã ghi nhận</span></div><div class="stat"><b id="unique">0</b><span>Kết quả khác nhau</span></div><div class="stat"><b id="games">0</b><span>Trò chơi</span></div></div>
+<h2 style="margin-top:18px">Tần suất kết quả đã nhập</h2><div id="frequency" class="sub">Chưa có dữ liệu.</div>
+<h2 style="margin-top:18px">Lịch sử gần đây</h2><div style="overflow:auto"><table><thead><tr><th>Thời gian</th><th>Game</th><th>Kết quả</th><th></th></tr></thead><tbody id="historyRows"><tr><td colspan="4">Chưa có dữ liệu.</td></tr></tbody></table></div>
+<div class="actions" style="margin-top:14px"><button class="primary" id="exportCsv">Tải báo cáo CSV</button><button id="clearHistory">Xóa toàn bộ lịch sử</button></div>
+</section>
+<section class="card"><h2>Trạng thái hệ thống</h2><p class="sub" id="connection">Ứng dụng đang chạy trên thiết bị này. Dữ liệu được lưu cục bộ trong trình duyệt.</p><div class="notice">Thống kê mô tả dữ liệu đã ghi nhận, không phải tỷ lệ thắng trong tương lai. Nếu game dùng bộ sinh số ngẫu nhiên độc lập, kết quả cũ không làm thay đổi xác suất lượt sau.</div></section>
+</main><footer>© PITA AI · Công cụ phân tích dữ liệu quan sát · Không đặt cược tự động</footer>
+<script>
+const $=id=>document.getElementById(id);let records=[];try{records=JSON.parse(localStorage.getItem('pitaRecords')||'[]')}catch(e){}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.tabpane').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');render()}));
+$('imageFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);$('preview').src=u;$('preview').style.display='block'});
+$('clearImage').onclick=()=>{$('imageFile').value='';$('preview').removeAttribute('src');$('preview').style.display='none'};
+$('saveResult').onclick=()=>{const result=$('outcome').value.trim()||$('observed').value.trim();if(!result){alert('Hãy nhập kết quả nhìn thấy trước khi lưu.');return}records.unshift({time:new Date().toISOString(),game:$('game').value.trim()||'Chưa đặt tên',result,notes:$('observed').value.trim()});localStorage.setItem('pitaRecords',JSON.stringify(records));$('outcome').value='';$('observed').value='';render();alert('Đã lưu kết quả quan sát trên thiết bị này.')};
+$('checkUrl').onclick=()=>{let v=$('gameUrl').value.trim();try{let u=new URL(v);if(!['http:','https:'].includes(u.protocol))throw 0;$('urlStatus').textContent='Đường dẫn hợp lệ về định dạng: '+u.hostname+'. Trình duyệt không thể đảm bảo đọc được dữ liệu game; hãy chỉ sử dụng dữ liệu công khai mà trang cho phép.'}catch(e){$('urlStatus').textContent='Đường dẫn chưa hợp lệ. Hãy nhập địa chỉ bắt đầu bằng https://'}};
+$('copyUrl').onclick=async()=>{try{await navigator.clipboard.writeText($('gameUrl').value);$('urlStatus').textContent='Đã sao chép đường dẫn.'}catch(e){$('urlStatus').textContent='Không thể sao chép tự động trên trình duyệt này.'}};
+$('clearHistory').onclick=()=>{if(confirm('Xóa toàn bộ lịch sử đã lưu trên thiết bị?')){records=[];localStorage.removeItem('pitaRecords');render()}};
+$('exportCsv').onclick=()=>{const rows=[['Thời gian','Trò chơi','Kết quả','Ghi chú'],...records.map(r=>[r.time,r.game,r.result,r.notes||''])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='pita-ai-lich-su.csv';a.click();URL.revokeObjectURL(a.href)};
+function render(){$('count').textContent=records.length;$('unique').textContent=new Set(records.map(r=>r.result.toLowerCase())).size;$('games').textContent=new Set(records.map(r=>r.game)).size;const freq={};records.forEach(r=>freq[r.result]=(freq[r.result]||0)+1);const entries=Object.entries(freq).sort((a,b)=>b[1]-a[1]);$('frequency').innerHTML=entries.length?entries.map(([k,n])=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(k)}</span><b>${n} (${(100*n/records.length).toFixed(1)}%)</b></div><div class="bar"><i style="width:${100*n/records.length}%"></i></div></div>`).join(''):'Chưa có dữ liệu.';$('historyRows').innerHTML=records.length?records.slice(0,100).map((r,i)=>`<tr><td>${new Date(r.time).toLocaleString('vi-VN')}</td><td>${esc(r.game)}</td><td>${esc(r.result)}</td><td><button data-del="${i}" aria-label="Xóa dòng">×</button></td></tr>`).join(''):'<tr><td colspan="4">Chưa có dữ liệu.</td></tr>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{records.splice(+b.dataset.del,1);localStorage.setItem('pitaRecords',JSON.stringify(records));render()})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>

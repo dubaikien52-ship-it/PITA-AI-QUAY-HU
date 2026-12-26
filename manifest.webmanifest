@@ -1,0 +1,9 @@
+{
+  "name": "PITA AI QUAY HŨ",
+  "short_name": "PITA AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080b17",
+  "theme_color": "#090b18",
+  "description": "Công cụ thống kê kết quả quan sát được"
+}
